@@ -1,13 +1,7 @@
-# flights_data.py
-# Data Access Layer (DAL) for flight queries
-# All queries are safe from SQL injection via parameterized queries
-
 from sqlalchemy import create_engine, text
 
-# -----------------------------
-# Database connection
-# -----------------------------
-DATABASE_URL = "sqlite:///data/flights.sqlite3"  # Adjust path if needed
+
+DATABASE_URL = "sqlite:///data/flights.sqlite3"
 engine = create_engine(DATABASE_URL)
 
 
@@ -60,7 +54,7 @@ def execute_query(query, params=None):
     except Exception as e:
         print("Query error:", e)
         return []
-
+xx
 
 def get_flight_by_id(flight_id):
     params = {'id': flight_id}

@@ -1,6 +1,3 @@
-# main.py
-# Menu, input handling, printing results, and CSV export
-
 import flights_data
 from datetime import datetime
 import sqlalchemy
@@ -18,7 +15,7 @@ def print_results(results):
     cleaned_results = []
 
     for result in results:
-        result = result._mapping  # Convert SQLAlchemy row to dict-like
+        result = result._mapping
 
         try:
             delay = int(result['DELAY']) if result['DELAY'] else 0
@@ -43,7 +40,6 @@ def print_results(results):
         else:
             print(f"{flight_id}. {origin} -> {dest} by {airline}")
 
-    # Ask if user wants CSV export
     export = input("\nWould you like to export this data to a CSV file? (y/n): ").lower()
     if export == "y":
         filename = input("Enter filename (example: flights.csv): ")
@@ -96,9 +92,6 @@ def flights_by_date():
     results = flights_data.get_flights_by_date(date.day, date.month, date.year)
     print_results(results)
 
-# -----------------------------
-# Menu system
-# -----------------------------
 FUNCTIONS = {
     1: (flight_by_id, "Show flight by ID"),
     2: (flights_by_date, "Show flights by date"),
@@ -121,9 +114,6 @@ def show_menu_and_get_input():
             pass
         print("Try again...")
 
-# -----------------------------
-# Main program
-# -----------------------------
 def main():
     while True:
         choice_func = show_menu_and_get_input()
