@@ -52,14 +52,14 @@ def execute_query(query, params=None):
                 result = conn.execute(text(query))
             return result.fetchall()
     except Exception as e:
-        print("Query error:", e)
+        print("Query error:", e)x
         return []
 
 
 def get_flight_by_id(flight_id):
     params = {'id': flight_id}
     return execute_query(QUERY_FLIGHT_BY_ID, params)
-
+x
 def get_flights_by_date(day, month, year):
     params = {'day': day, 'month': month, 'year': year}
     return execute_query(QUERY_FLIGHTS_BY_DATE, params)
