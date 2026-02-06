@@ -54,7 +54,7 @@ def execute_query(query, params=None):
     except Exception as e:
         print("Query error:", e)
         return []
-xx
+
 
 def get_flight_by_id(flight_id):
     params = {'id': flight_id}
