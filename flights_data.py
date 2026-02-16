@@ -71,3 +71,4 @@ def get_delayed_flights_by_airline(airline):
 def get_delayed_flights_by_airport(airport):
     params = {'airport': airport.upper()}  # Ensure IATA uppercase
     return execute_query(QUERY_DELAYED_BY_AIRPORT, params)
+
